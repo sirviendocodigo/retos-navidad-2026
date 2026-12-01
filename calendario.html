@@ -122,6 +122,20 @@
   .countdown { font-size: 14px; color: var(--ink-soft); }
   .countdown b { font-family: var(--mono); color: var(--ink); font-weight: 600; }
   .tree svg { width: 100%; height: auto; display: block; }
+  /* Premios: fotos tipo polaroid con cinta, como en las redes */
+  .botin-tag { margin: 0 0 6px; font-family: var(--mono); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--lm-deep); }
+  #premios h2 em { font-style: normal; color: #22909D; }
+  .premios { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  @media (max-width: 760px) { .premios { grid-template-columns: minmax(0, 320px); justify-content: center; gap: 36px; } }
+  .premio { position: relative; background: #fff; border-radius: 4px; padding: 16px 16px 20px; box-shadow: 0 6px 20px rgba(47, 69, 92, .14); transform: rotate(var(--giro, 0deg)); display: flex; flex-direction: column; gap: 6px; transition: transform .2s ease; }
+  .premio:hover { transform: rotate(0deg) translateY(-4px); }
+  @media (prefers-reduced-motion: reduce) { .premio, .premio:hover { transition: none; } }
+  .premio .cinta { position: absolute; top: -12px; left: 50%; width: 88px; height: 24px; margin-left: -44px; background: #F2A900; opacity: .9; transform: rotate(-2deg); }
+  .premio img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #fff; margin-bottom: 10px; }
+  .premio .puesto { font-family: var(--mono); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--lm-deep); }
+  .premio strong { font-family: var(--display); font-weight: 800; font-size: 19px; line-height: 1.25; color: var(--sc-navy); }
+  .premios-nota { margin: 32px 0 0; text-align: center; color: var(--ink-soft); }
+
   .tree .bola { cursor: pointer; outline: none; }
   .tree .bola:hover > circle:first-of-type, .tree .bola:focus-visible > circle:first-of-type { stroke: #2F455C; stroke-width: 3; }
   .tree .bola:focus-visible { filter: drop-shadow(0 0 3px #22909D); }
@@ -471,6 +485,18 @@
         <h3>Un aviso con cariño 🎄</h3>
         <p>Detrás de cada revisión hay personas de carne, hueso y polvorón. También tenemos cenas de empresa, visitas a la familia, compras de última hora y algún que otro sofá con mantita pendiente. Habrá días en que la revisión no llegue al día siguiente y tardemos un poquito más. Tus puntos no se pierden: llegan, aunque sea en trineo de segunda mano. Gracias por la paciencia.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="premios" aria-labelledby="premiosTit">
+    <div class="wrap">
+      <div class="head"><div><p class="botin-tag">El botín</p><h2 id="premiosTit">Para quien resuelva <em>mejor</em></h2></div></div>
+      <ol class="premios">
+        <li class="premio" style="--giro:-2deg"><span class="cinta" aria-hidden="true"></span><img src="premios/marshall.jpg" alt="Altavoz Marshall Emberton III, negro y dorado" loading="lazy"><span class="puesto">1.º puesto</span><strong>Altavoz Marshall Emberton III</strong></li>
+        <li class="premio" style="--giro:1.5deg"><span class="cinta" aria-hidden="true"></span><img src="premios/kodak.jpg" alt="Cámara instantánea Kodak de color verde" loading="lazy"><span class="puesto">2.º puesto</span><strong>Cámara instantánea Kodak</strong></li>
+        <li class="premio" style="--giro:-1deg"><span class="cinta" aria-hidden="true"></span><img src="premios/teclado.jpg" alt="Teclado y ratón con luces de colores" loading="lazy"><span class="puesto">3.º puesto</span><strong>Teclado y ratón</strong></li>
+      </ol>
+      <p class="premios-nota">Gana quien más puntos tenga al final y, si hay empate, quien haya tardado menos. Todas las condiciones están en las <a href="bases.html" class="legalLink">Bases Legales</a>.</p>
     </div>
   </section>
 
