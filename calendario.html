@@ -454,7 +454,7 @@
         <div class="acusar-texto">
           <span class="stamp">ACUSACIÓN</span>
           <h2>¿Quién lo hizo?</h2>
-          <p>Señala a la persona que crees culpable entre las personas sospechosas que has descubierto. Puedes cambiar de opinión hasta el 24 de diciembre a medianoche; cuenta la última. El 25 desvelamos la solución y, si aciertas, sumas 10 puntos.</p>
+          <p>Señala a la persona que crees culpable entre las personas sospechosas que has descubierto. Puedes cambiar de opinión hasta el domingo 27 de diciembre a medianoche; cuenta la última. El lunes 28 desvelamos la solución y, si aciertas, sumas 10 puntos.</p>
         </div>
         <div class="acusar-form" id="acusarCuerpo"></div>
       </div>
@@ -622,7 +622,7 @@ const CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbyFS5pAY0F-6AunO0MuDjk5amJI2MKkBH_x1pTYR7p4KBzn3HpsOq-YOBz6C_MuUmAp4w/exec',
   URL_PRIVACIDAD: 'privacidad.html',
   URL_BASES: 'bases.html',
-  ACUSACIONES_HASTA: '2026-12-25T00:00:00+01:00', // igual que en Code.gs
+  ACUSACIONES_HASTA: '2026-12-28T00:00:00+01:00', // igual que en Code.gs
   BONUS_ACUSACION: 10,       // igual que en Code.gs
   CASO: {
     titulo: 'Muerte en la cena de Navidad',
@@ -810,7 +810,7 @@ function pintarAcusacion() {
   const cerrado = new Date() >= new Date(CONFIG.ACUSACIONES_HASTA);
   const pistas = Object.values(pistasVisibles()).sort((a, b) => a.dia - b.dia);
   const linea = actual ? `<p class="actual">Tu acusación: <b>Nº ${actual.dia}, ${esc(actual.persona)}</b></p>` : '';
-  if (cerrado) { cuerpo.innerHTML = linea + '<p class="actual">Las acusaciones están cerradas. El 25 de diciembre contamos quién fue.</p>'; return; }
+  if (cerrado) { cuerpo.innerHTML = linea + '<p class="actual">Las acusaciones están cerradas. El lunes 28 de diciembre contamos quién fue.</p>'; return; }
   if (!perfil() || !pistas.length) { cuerpo.innerHTML = '<div class="empty">Resuelve tu primer reto para descubrir a la primera persona sospechosa y poder acusar.</div>'; return; }
   cuerpo.innerHTML = `${linea}<form id="formAcusar">
       <label>Acuso a
@@ -827,7 +827,7 @@ function pintarAcusacion() {
     store.set('acusacion', { dia, persona: pistasVisibles()[dia].persona });
     pintarAcusacion();
     const aviso = (clase, texto) => { const m = $('#msgAcusar'); if (m) { m.className = 'msg ' + clase; m.textContent = texto; } };
-    aviso('ok', 'Acusación guardada. Puedes cambiarla hasta el 24 a medianoche.');
+    aviso('ok', 'Acusación guardada. Puedes cambiarla hasta el domingo 27 a medianoche.');
     try {
       const res = await apiAcusar(dia);
       if (!res.ok) throw new Error(res.error);
